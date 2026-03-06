@@ -1,0 +1,113 @@
+<div class="products-container">
+  <h2>Product Catalog</h2>
+  
+  <!-- Products Table -->
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product Name</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products; track product.id) {
+        <tr>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>
+            <span class="status-badge" [class.available]="product.status === 'Available'"
+                                         [class.out-of-stock]="product.status === 'Out of Stock'"
+                                         [class.limited]="product.status === 'Limited'">
+              {{ product.status }}
+            </span>
+          </td>
+          <td>
+            <button class="view-btn" (click)="viewProductDetails(product)">View</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- Modal -->
+  @if (showModal) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Product Details</h3>
+          <button class="close-btn" (click)="closeModal()">&times;</button>
+        </div>
+        
+        @if (selectedProduct) {
+          <div class="modal-body">
+            <div class="detail-row">
+              <label>Product ID:</label>
+              <span>{{ selectedProduct.id }}</span>
+            </div>
+            
+            <div class="detail-row">
+              <label>Name:</label>
+              <span>{{ selectedProduct.name }}</span>
+            </div>
+            
+            <div class="detail-row">
+              <label>Category:</label>
+              <span>{{ selectedProduct.category }}</span>
+            </div>
+            
+            <div class="detail-row">
+              <label>Price:</label>
+              <span>${{ selectedProduct.price.toFixed(2) }}</span>
+            </div>
+            
+            <div class="detail-row">
+              <label>Stock:</label>
+              <span>{{ selectedProduct.stock }} units</span>
+            </div>
+            
+            <div class="detail-row">
+              <label>Status:</label>
+              <span class="status-badge" [class.available]="selectedProduct.status === 'Available'"
+                                           [class.out-of-stock]="selectedProduct.status === 'Out of Stock'"
+                                           [class.limited]="selectedProduct.status === 'Limited'">
+                {{ selectedProduct.status }}
+              </span>
+            </div>
+            
+            <div class="detail-row">
+              <label>Description:</label>
+              <span>{{ selectedProduct.description }}</span>
+            </div>
+            
+            @if (selectedProduct.sku) {
+              <div class="detail-row">
+                <label>SKU:</label>
+                <span>{{ selectedProduct.sku }}</span>
+              </div>
+            }
+            
+            @if (selectedProduct.rating) {
+              <div class="detail-row">
+                <label>Rating:</label>
+                <span>{{ selectedProduct.rating }}/5.0</span>
+              </div>
+            }
+            
+            @if (selectedProduct.manufacturer) {
+              <div class="detail-row">
+                <label>Manufacturer:</label>
+                <span>{{ selectedProduct.manufacturer }}</span>
+              </div>
+            }
+          </div>
+        }
+        
+        <div class="modal-footer">
+          <button class="close-modal-btn" (click)="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
